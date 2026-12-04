@@ -1,0 +1,6 @@
+{
+  "name": "Bridget",
+  "description": "AI-Powered Gender Bias Auditor for Applicant Screening",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
