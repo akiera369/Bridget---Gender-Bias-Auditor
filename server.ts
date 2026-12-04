@@ -83,9 +83,9 @@ export async function createServerApp() {
       if (err instanceof BridgetApiError) {
         const safeHttpStatus =
           err.statusCode === 403 ||
-          err.statusCode === 502 ||
-          err.statusCode === 503 ||
-          err.statusCode === 504
+            err.statusCode === 502 ||
+            err.statusCode === 503 ||
+            err.statusCode === 504
             ? 500
             : err.statusCode;
         res.status(safeHttpStatus).json(err.toResponseBody());
@@ -109,16 +109,17 @@ export async function createServerApp() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
+  } else if (process.env.VERCEL !== '1') {
+    const publicDir = path.resolve(__dirname, 'public');
+
+    if (fs.existsSync(publicDir)) {
+      app.use(express.static(publicDir));
       app.get('*', (_req, res) => {
-        res.sendFile(path.join(distDir, 'index.html'));
+        res.sendFile(path.join(publicDir, 'index.html'));
       });
     } else {
       console.warn(
-        '[Bridget Server Warning]: Production build directory "dist/" was not found. Run "npm run build" before starting in production mode.'
+        '[Bridget Server Warning]: Production build directory "public/" was not found. Run "npm run build" before starting in production mode.'
       );
     }
   }
@@ -126,22 +127,17 @@ export async function createServerApp() {
   return app;
 }
 
+const app = await createServerApp();
+
+export default app;
+
 const isDirectExecution =
   process.argv[1] && path.resolve(process.argv[1]) === __filename;
 
 if (isDirectExecution) {
   const { port } = getServerEnv();
-  createServerApp()
-    .then((app) => {
-      app.listen(port, '0.0.0.0', () => {
-        console.log(`Bridget server listening on http://0.0.0.0:${port}`);
-      });
-    })
-    .catch((error) => {
-      console.error(
-        'Failed to start Bridget server:',
-        sanitizeErrorForLog(error)
-      );
-      process.exit(1);
-    });
+
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Bridget server listening on http://0.0.0.0:${port}`);
+  });
 }
