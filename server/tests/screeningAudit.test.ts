@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
-import { createServerApp } from '../../server.ts';
+import { createServerApp } from '../../server.js';
 import {
   auditScreeningCriteriaWithGemini,
   buildServerSuggestedRevisedCriteria,
@@ -9,21 +9,21 @@ import {
   calculateServerWeightedInclusivityScore,
   resolveAndValidateFindings,
   SCORE_DESIGN_DISCLAIMER,
-} from '../services/screeningAuditService.ts';
+} from '../services/screeningAuditService.js';
 import {
   BridgetApiError,
   mapGeminiSdkError,
   sanitizeErrorForLog,
-} from '../utils/apiErrors.ts';
+} from '../utils/apiErrors.js';
 import {
   buildUntrustedInputEnvelope,
   validateScreeningAuditRequest,
-} from '../validation/requestValidation.ts';
+} from '../validation/requestValidation.js';
 import {
   buildInitialRevisedCriteria,
   calculateWeightedInclusivityScore,
-} from '../../src/utils/inclusivityScoring.ts';
-import type { ScoreFactor, ScreeningFinding } from '../../src/types/audit.ts';
+} from '../../src/utils/inclusivityScoring.js';
+import type { ScoreFactor, ScreeningFinding } from '../../src/types/audit.js';
 
 async function withTestServer(
   run: (baseUrl: string) => Promise<void>

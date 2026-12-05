@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
-import { createServerApp } from '../../server.ts';
+import { createServerApp } from '../../server.js';
 import {
   anonymizeResumeWithGemini,
   buildValidatedAnonymizationResponse,
   resolveAndValidateDetections,
-} from '../services/resumeAnonymizationService.ts';
+} from '../services/resumeAnonymizationService.js';
 import {
   extractStructuredJsonFromInteraction,
-} from '../services/geminiClient.ts';
-import { BridgetApiError, mapGeminiSdkError } from '../utils/apiErrors.ts';
-import { validateResumeAnonymizationRequest } from '../validation/requestValidation.ts';
-import { applyApprovedRedactions } from '../../src/utils/resumeRedaction.ts';
-import type { DetectedIdentifier } from '../../src/types/anonymization.ts';
+} from '../services/geminiClient.js';
+import { BridgetApiError, mapGeminiSdkError } from '../utils/apiErrors.js';
+import { validateResumeAnonymizationRequest } from '../validation/requestValidation.js';
+import { applyApprovedRedactions } from '../../src/utils/resumeRedaction.js';
+import type { DetectedIdentifier } from '../../src/types/anonymization.js';
 
 async function withTestServer(
   run: (baseUrl: string) => Promise<void>

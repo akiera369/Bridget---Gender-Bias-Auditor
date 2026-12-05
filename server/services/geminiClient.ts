@@ -3,19 +3,19 @@ import {
   BRIDGET_ANONYMIZATION_RESPONSE_FORMAT,
   BRIDGET_AUDIT_RESPONSE_FORMAT,
   BRIDGET_SYSTEM_INSTRUCTION,
-} from '../config/bridgetSchema.ts';
-import { getServerEnv } from '../config/env.ts';
+} from '../config/bridgetSchema.js';
+import { getServerEnv } from '../config/env.js';
 import {
   BridgetApiError,
   createMissingApiKeyError,
   extractSafeGeminiDiagnostics,
   mapGeminiSdkError,
   sanitizeErrorForLog,
-} from '../utils/apiErrors.ts';
+} from '../utils/apiErrors.js';
 import {
   type BridgetAnalysisRequest,
   buildUntrustedInputEnvelope,
-} from '../validation/requestValidation.ts';
+} from '../validation/requestValidation.js';
 
 /**
  * Creates a server-side @google/genai client instance using GEMINI_API_KEY

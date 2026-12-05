@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { BRIDGET_RUBRIC_WEIGHTS } from '../config/bridgetSchema.ts';
-import { getServerEnv } from '../config/env.ts';
-import { BridgetApiError } from '../utils/apiErrors.ts';
-import type { ScreeningAuditRequest } from '../validation/requestValidation.ts';
-import { invokeBridgetGeminiInteractionWithMeta } from './geminiClient.ts';
+import { BRIDGET_RUBRIC_WEIGHTS } from '../config/bridgetSchema.js';
+import { getServerEnv } from '../config/env.js';
+import { BridgetApiError } from '../utils/apiErrors.js';
+import type { ScreeningAuditRequest } from '../validation/requestValidation.js';
+import { invokeBridgetGeminiInteractionWithMeta } from './geminiClient.js';
 
 export type GeminiBiasCategory =
   | 'MASCULINE_STEREOTYPE'

@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { invokeBridgetGeminiInteractionWithMeta } from './geminiClient.ts';
-import { getServerEnv } from '../config/env.ts';
-import { BridgetApiError } from '../utils/apiErrors.ts';
-import type { ResumeAnonymizationRequest } from '../validation/requestValidation.ts';
+import { invokeBridgetGeminiInteractionWithMeta } from './geminiClient.js';
+import { getServerEnv } from '../config/env.js';
+import { BridgetApiError } from '../utils/apiErrors.js';
+import type { ResumeAnonymizationRequest } from '../validation/requestValidation.js';
 
 export type IdentifierCategory =
   | 'NAME'

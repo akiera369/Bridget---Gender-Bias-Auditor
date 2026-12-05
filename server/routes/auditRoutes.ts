@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { auditScreeningCriteriaWithGemini } from '../services/screeningAuditService.ts';
-import { validateScreeningAuditRequest } from '../validation/requestValidation.ts';
+import { auditScreeningCriteriaWithGemini } from '../services/screeningAuditService.js';
+import { validateScreeningAuditRequest } from '../validation/requestValidation.js';
 
 export const auditRouter = Router();
 

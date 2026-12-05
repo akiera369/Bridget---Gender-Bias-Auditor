@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getGeminiConfigStatus } from '../config/env.ts';
+import { getGeminiConfigStatus } from '../config/env.js';
 
 export const healthRouter = Router();
 

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { anonymizeResumeWithGemini } from '../services/resumeAnonymizationService.ts';
-import { validateResumeAnonymizationRequest } from '../validation/requestValidation.ts';
+import { anonymizeResumeWithGemini } from '../services/resumeAnonymizationService.js';
+import { validateResumeAnonymizationRequest } from '../validation/requestValidation.js';
 
 export const anonymizationRouter = Router();
 

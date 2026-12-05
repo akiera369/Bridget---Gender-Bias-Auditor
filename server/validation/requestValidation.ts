@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BridgetApiError } from '../utils/apiErrors.ts';
+import { BridgetApiError } from '../utils/apiErrors.js';
 
 export const ALLOWED_TASK_TYPES = [
   'RESUME_ANONYMIZATION',
