@@ -4,11 +4,11 @@ import type { NextFunction, Request, Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getServerEnv } from './server/config/env.ts';
-import { anonymizationRouter } from './server/routes/anonymizationRoutes.ts';
-import { auditRouter } from './server/routes/auditRoutes.ts';
-import { healthRouter } from './server/routes/healthRoutes.ts';
-import { BridgetApiError, sanitizeErrorForLog } from './server/utils/apiErrors.ts';
+import { getServerEnv } from './server/config/env.js';
+import { anonymizationRouter } from './server/routes/anonymizationRoutes.js';
+import { auditRouter } from './server/routes/auditRoutes.js';
+import { healthRouter } from './server/routes/healthRoutes.js';
+import { BridgetApiError, sanitizeErrorForLog } from './server/utils/apiErrors.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
